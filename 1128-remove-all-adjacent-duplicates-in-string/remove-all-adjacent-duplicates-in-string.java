@@ -1,13 +1,13 @@
 class Solution {
     public String removeDuplicates(String s) {
-        Deque<Character> s1=new ArrayDeque<Character>();
+        Deque<Character>stack=new ArrayDeque<>();
         for(int i=0;i<s.length();i++){
-            char ch=s.charAt(i);
-            if(s1.isEmpty()||s1.peek()!=s.charAt(i))s1.push(ch);
-            else s1.pop();
+            char c=s.charAt(i);
+            if(!stack.isEmpty() && stack.peek()==c)stack.pop();
+            else stack.push(c);
         }
-         StringBuffer sb=new StringBuffer();
-        while(!s1.isEmpty()) sb.append(s1.pop());
-        return sb.reverse().toString();
+            StringBuffer sb=new StringBuffer();
+            while(!stack.isEmpty())sb.append(stack.pop());
+            return sb.reverse().toString();
     }
 }
